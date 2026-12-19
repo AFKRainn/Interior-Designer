@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>arci · We make it buildable</title>
+  <meta name="description" content="Describe a fitted wardrobe, kitchen or TV wall, or upload a picture. Get measured drawings, a cut list and a price any carpenter can build from.">
+  <meta name="theme-color" content="#F5F2EB">
+  <meta property="og:title" content="ChatGPT makes the picture. We make it buildable.">
+  <meta property="og:description" content="Measured drawings, a cut list and a price for fitted furniture, ready for any carpenter.">
+  <link rel="canonical" href="https://arci.com/">
+  <meta property="og:site_name" content="arci">
+  <meta property="og:url" content="https://arci.com/">
+  <meta property="og:image" content="https://arci.com/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" type="image/avif" href="assets/kitchen-1248.avif"
+        imagesrcset="assets/kitchen-800.avif 800w, assets/kitchen-1248.avif 1248w"
+        imagesizes="(min-width: 960px) 58vw, 100vw" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body data-role="home">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <a class="brand" href="#top" aria-label="arci, home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6h14v7h10v13H4z" fill="currentColor"/><path d="M18 13h-5v6h5" fill="none" stroke="#F5F2EB" stroke-width="2"/></svg>
+      <span>arci</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <div class="units" role="group" aria-label="Units">
+        <button type="button" class="units-btn" data-units="in" aria-pressed="true">in</button>
+        <button type="button" class="units-btn" data-units="cm" aria-pressed="false">cm</button>
+      </div>
+      <a href="#makers" class="nav-text">For makers</a>
+      <a href="#join" class="btn btn-small" data-cta="nav">Get early access</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- 1 · HERO: the picture becomes the plan -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker" data-for="home">ChatGPT makes the picture.</p>
+        <p class="kicker" data-for="maker" hidden>Clients bring you AI pictures.</p>
+        <h1 id="hero-title">
+          <span data-for="home">We make it buildable.</span>
+          <span data-for="maker" hidden>Make them buildable.</span>
+        </h1>
+        <p class="lead" data-for="home">Describe a fitted piece or upload a picture. Get measured drawings, a cut list and a price any carpenter can build from.</p>
+        <p class="lead" data-for="maker" hidden>Turn the picture into measured drawings, a cut list and a quote. Send 3D now; the drawings unlock when the deposit lands.</p>
+
+        <form class="signup signup-hero" data-form="hero" novalidate>
+          <fieldset class="roles">
+            <legend class="sr-only">Which describes you?</legend>
+            <label class="chip"><input type="radio" name="role" value="home"><span>I'm planning a piece</span></label>
+            <label class="chip"><input type="radio" name="role" value="maker"><span>I build for clients</span></label>
+          </fieldset>
+          <div class="signup-row" data-reveal-on-role>
+            <label class="sr-only" for="hero-email">Email</label>
+            <input id="hero-email" class="field" type="email" name="email" inputmode="email" autocomplete="email" placeholder="you@email.com" required>
+            <button class="btn" type="submit">Get early access</button>
+          </div>
+          <div class="hp" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+          <p class="micro">No payment today. <a href="#join">See the founding price</a></p>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <figure class="reveal" id="reveal" style="--pos: 100%">
+        <div class="reveal-frame">
+        <picture>
+          <source type="image/avif" srcset="assets/kitchen-800.avif 800w, assets/kitchen-1248.avif 1248w" sizes="(min-width: 960px) 58vw, 100vw">
+          <img class="reveal-photo" src="assets/kitchen-1248.webp"
+               srcset="assets/kitchen-800.webp 800w, assets/kitchen-1248.webp 1248w"
+               sizes="(min-width: 960px) 58vw, 100vw" width="1248" height="832"
+               alt="A sage-green fitted kitchen wall with a tall unit, an open oak shelf and a tiled gap between the worktop and the wall cabinets." fetchpriority="high">
+        </picture>
+        <div class="reveal-plan" aria-hidden="true">
+          <img class="reveal-ghost" src="assets/kitchen-800.webp" alt="" width="1248" height="832">
+          <div class="reveal-drawing" data-drawing="hero"></div>
+        </div>
+        <span class="reveal-tag reveal-tag-left" aria-hidden="true">Picture</span>
+        <span class="reveal-tag reveal-tag-right" aria-hidden="true">Plan</span>
+        <div class="reveal-handle" role="slider" tabindex="0"
+             aria-label="Compare the picture with the measured plan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="Showing the picture">
+          <span class="reveal-grip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+        </div>
+        </div>
+        <figcaption class="caption">
+          <span class="mono">Sample · kitchen wall · <span data-u="size:300x220">9′ 10″ × 7′ 3″</span></span>
+          <span>The photo is a render made from this drawing.</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- 2 · THE GAP: questions a picture can't answer -->
+    <section class="section gap" id="problem" aria-labelledby="gap-title">
+      <div class="section-head">
+        <h2 id="gap-title">A picture can't answer&nbsp;these.</h2>
+        <p class="sub">Your carpenter needs numbers. A plan has them.</p>
+      </div>
+      <figure class="pins" id="pins" data-state="picture">
+        <picture>
+          <source type="image/avif" srcset="assets/kitchen-angle-800.avif 800w, assets/kitchen-angle-1248.avif 1248w" sizes="(min-width: 1280px) 1180px, 100vw">
+          <img src="assets/kitchen-angle-1248.webp" srcset="assets/kitchen-angle-800.webp 800w, assets/kitchen-angle-1248.webp 1248w"
+               sizes="(min-width: 1280px) 1180px, 100vw" width="1248" height="832" loading="lazy"
+               alt="The same kitchen seen from an angle, showing that the wall cabinets are shallower than the base cabinets.">
+        </picture>
+        <ol class="pin-list">
+          <li class="pin" style="--x: 78%; --y: 22%"><span class="pin-dot">1</span><span class="pin-q">How deep are these?</span><span class="pin-a"><b><span data-u="len:35">13¾″</span>.</b> Base: <span data-u="len:60">23⅝″</span>.</span></li>
+          <li class="pin" style="--x: 55%; --y: 50%"><span class="pin-dot">2</span><span class="pin-q">How big is this gap?</span><span class="pin-a"><b><span data-u="len:54">21¼″</span>,</b> worktop to cabinet.</span></li>
+          <li class="pin" style="--x: 20%; --y: 30%"><span class="pin-dot">3</span><span class="pin-q">Will it fit my wall?</span><span class="pin-a"><b><span data-u="room:300">9′ 10″</span>.</b> Sized to your wall.</span></li>
+          <li class="pin" style="--x: 64%; --y: 80%"><span class="pin-dot">4</span><span class="pin-q">What will it cost to build?</span><span class="pin-a"><b>Cut list + sheets.</b> A price range.</span></li>
+        </ol>
+        <div class="toggle" role="group" aria-label="Show">
+          <button type="button" class="toggle-btn" data-show="picture" aria-pressed="true">Picture</button>
+          <button type="button" class="toggle-btn" data-show="plan" aria-pressed="false">Plan</button>
+        </div>
+      </figure>
+    </section>
+
+    <!-- 3 · HOW IT WORKS -->
+    <section class="section how" id="how" aria-labelledby="how-title">
+      <div class="section-head">
+        <h2 id="how-title">From a sentence to a plan a carpenter can&nbsp;price.</h2>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <div class="step-visual step-chat" aria-hidden="true">
+            <p class="bubble"><span class="typed" data-typed="Kitchen wall, 300 wide. Leave a gap above the worktop. Shallow cabinets on top." data-typed-in="Kitchen wall, 9'10&quot; wide. Leave a gap above the worktop. Shallow cabinets on top."></span><span class="caret"></span></p>
+          </div>
+          <span class="step-num">01</span>
+          <h3>Describe it</h3>
+          <p>In plain words, or from a picture.</p>
+        </li>
+        <li class="step">
+          <div class="step-visual" aria-hidden="true"><div class="step-drawing" data-drawing="mini"></div></div>
+          <span class="step-num">02</span>
+          <h3>See it measured</h3>
+          <p>Plan and elevations, every size checked.</p>
+        </li>
+        <li class="step">
+          <div class="step-visual step-phone" aria-hidden="true">
+            <div class="phone">
+              <img src="assets/wardrobe-800.webp" alt="" width="800" height="533" loading="lazy">
+              <span class="ar-reticle"></span>
+              <span class="ar-tag mono">1 : 1</span>
+            </div>
+          </div>
+          <span class="step-num">03</span>
+          <h3>Stand it in your room <span class="soon">coming</span></h3>
+          <p>At true size, on your phone.</p>
+        </li>
+        <li class="step">
+          <div class="step-visual" aria-hidden="true"><div class="mini-stack"><i></i><i></i><i></i></div></div>
+          <span class="step-num">04</span>
+          <h3>Hand it over</h3>
+          <p>One pack any carpenter can price.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 4 · TRY IT: one sentence, one measured edit -->
+    <section class="section try" id="try" aria-labelledby="try-title">
+      <div class="section-head">
+        <h2 id="try-title">Say it. Only that&nbsp;changes.</h2>
+        <p class="sub">One sentence, one measured edit. Try it.</p>
+      </div>
+      <div class="studio" id="studio">
+        <div class="studio-say" role="group" aria-label="Things you might say">
+          <button type="button" class="say" data-op="gap" aria-pressed="false">“Leave a gap between the top and bottom cabinets”</button>
+          <button type="button" class="say" data-op="shallow" aria-pressed="false">“Make the top cabinets shallower”</button>
+          <button type="button" class="say" data-op="tall" aria-pressed="false">“Add a tall unit at the end”</button>
+          <button type="button" class="say" data-op="corner" aria-pressed="false">“Add a corner here”</button>
+          <button type="button" class="say" data-op="mirror" aria-pressed="false">“Mirror it”</button>
+          <label class="say say-range">
+            <span>“My wall is <output id="wall-out">9′ 10″</output>”</span>
+            <input type="range" id="wall" min="110" max="150" step="1" value="118" aria-label="Wall length in inches">
+          </label>
+        </div>
+        <div class="studio-views">
+          <div class="view view-axo" data-view="axo" aria-hidden="true"></div>
+          <div class="view view-elev" data-view="elev" aria-hidden="true"></div>
+          <p class="sr-only" id="studio-desc" aria-live="polite"></p>
+        </div>
+        <div class="studio-log" aria-live="polite">
+          <code class="op" id="op-name">start · plain run, 9′ 10″ × 7′ 3″</code>
+          <span class="op-say" id="op-say">A wall of 23⅝″ boxes. Pick a sentence.</span>
+          <span class="op-count mono" id="op-count"></span>
+          <button type="button" class="link-btn" id="studio-reset">Reset</button>
+        </div>
+      </div>
+      <p class="fineprint">A demo of how edits work, running in your browser. Mixed depths, gaps and corners are coming to the app.</p>
+    </section>
+
+    <!-- 5 · RANGE: looks first -->
+    <section class="section range" id="made" aria-labelledby="made-title">
+      <div class="section-head">
+        <h2 id="made-title">Kitchens. Wardrobes. TV walls. Anything&nbsp;fitted.</h2>
+      </div>
+      <div class="gallery">
+        <figure class="shot shot-wide" data-shot="wardrobe">
+          <picture>
+            <source type="image/avif" srcset="assets/wardrobe-800.avif 800w, assets/wardrobe-1248.avif 1248w" sizes="(min-width: 960px) 60vw, 100vw">
+            <img src="assets/wardrobe-1248.webp" srcset="assets/wardrobe-800.webp 800w, assets/wardrobe-1248.webp 1248w" sizes="(min-width: 960px) 60vw, 100vw"
+                 width="1248" height="832" loading="lazy" alt="Oak fitted wardrobes on both sides of a desk niche with open shelves above.">
+          </picture>
+          <svg class="shot-dims" viewBox="0 0 1248 832" aria-hidden="true">
+            <g class="dim"><path d="M142 14H1103M142 6v16M1103 6v16"/><text x="622" y="52" data-u="big:300">9′ 10″</text></g>
+            <g class="dim"><path d="M1124 796V29.5M1116 796h16M1116 29.5h16"/><text x="1136" y="420" class="v" data-u="big:240">7′ 10″</text></g>
+            <g class="dim dim-key"><path d="M560 796V556M552 796h16M552 556h16"/><text x="576" y="690">desk <tspan data-u="small:75">29½″</tspan></text></g>
+          </svg>
+          <figcaption><span class="mono">Wardrobe wall with a desk</span> <span data-u="size:300x240">9′ 10″ × 7′ 10″</span></figcaption>
+        </figure>
+        <figure class="shot" data-shot="media">
+          <picture>
+            <source type="image/avif" srcset="assets/media-800.avif 800w, assets/media-1248.avif 1248w" sizes="(min-width: 960px) 40vw, 100vw">
+            <img src="assets/media-1248.webp" srcset="assets/media-800.webp 800w, assets/media-1248.webp 1248w" sizes="(min-width: 960px) 40vw, 100vw"
+                 width="1248" height="832" loading="lazy" alt="A walnut media wall: tall open shelves on each side, a floating low unit and a bridge cabinet above the TV.">
+          </picture>
+          <svg class="shot-dims" viewBox="0 0 1248 832" aria-hidden="true">
+            <g class="dim"><path d="M78 40H1166M78 30v20M1166 30v20"/><text x="622" y="34" data-u="big:340">11′ 2″</text></g>
+            <g class="dim dim-key"><path d="M620 796V708M610 796h20M610 708h20"/><text x="640" y="762">floats <tspan data-u="small:28">11″</tspan></text></g>
+          </svg>
+          <figcaption><span class="mono">Media wall</span> <span data-u="size:340x230">11′ 2″ × 7′ 7″</span></figcaption>
+        </figure>
+        <figure class="shot" data-shot="kitchen">
+          <picture>
+            <source type="image/avif" srcset="assets/kitchen-800.avif 800w, assets/kitchen-1248.avif 1248w" sizes="(min-width: 960px) 40vw, 100vw">
+            <img src="assets/kitchen-1248.webp" srcset="assets/kitchen-800.webp 800w, assets/kitchen-1248.webp 1248w" sizes="(min-width: 960px) 40vw, 100vw"
+                 width="1248" height="832" loading="lazy" alt="The sage kitchen wall from the top of the page, straight on.">
+          </picture>
+          <svg class="shot-dims" viewBox="0 0 1248 832" aria-hidden="true">
+            <g class="dim"><path d="M144 60H1100M144 50v20M1100 50v20"/><text x="622" y="54" data-u="big:300">9′ 10″</text></g>
+            <g class="dim dim-key"><path d="M1060 498V328M1050 498h20M1050 328h20"/><text x="1030" y="420" class="end">gap <tspan data-u="small:54">21¼″</tspan></text></g>
+          </svg>
+          <figcaption><span class="mono">Kitchen wall</span> <span data-u="size:300x220">9′ 10″ × 7′ 3″</span></figcaption>
+        </figure>
+      </div>
+      <p class="fineprint">Photos are renders made from measured drawings. Every size shown is measured on the picture.</p>
+    </section>
+
+    <!-- 6 · THE MAKER PACK -->
+    <section class="section pack" id="pack" aria-labelledby="pack-title">
+      <div class="pack-grid">
+        <div class="pack-copy">
+          <h2 id="pack-title">Hand your carpenter this, not a&nbsp;screenshot.</h2>
+          <ul class="pack-list">
+            <li><span class="mono">01</span> Plan and elevations, every size checked</li>
+            <li><span class="mono">02</span> Cut list and sheet layout</li>
+            <li><span class="mono">03</span> A price range, with its assumptions <span class="soon">coming</span></li>
+            <li><span class="mono">04</span> An AR link to see it at true size <span class="soon">coming</span></li>
+          </ul>
+          <p class="fineprint">Sample sheets, computed from the kitchen above. Tap one to read it.</p>
+        </div>
+        <div class="stack" id="stack" role="list" aria-label="Maker Pack sample sheets"></div>
+      </div>
+    </section>
+
+    <!-- 7 · FOR MAKERS -->
+    <section class="section makers" id="makers" aria-labelledby="makers-title">
+      <div class="makers-grid">
+        <div class="makers-copy">
+          <p class="kicker">For carpenters and joiners</p>
+          <h2 id="makers-title">Stop drawing for&nbsp;free.</h2>
+          <p class="lead">Clients shop your drawings around. Send them 3D and a price instead. The drawings unlock when the deposit lands.</p>
+          <ul class="ticks">
+            <li>Your logo and your price book</li>
+            <li>Cut list and sheets from the same design</li>
+            <li>Not CNC software. The step before it.</li>
+          </ul>
+          <a class="btn btn-light" href="#join" data-cta="makers" data-role-set="maker">Reserve a founding seat</a>
+        </div>
+        <div class="client-link" aria-hidden="true">
+          <div class="phone phone-lg">
+            <div class="cl-bar"><span class="cl-logo">Your logo</span><span class="mono">Kitchen wall · v3</span></div>
+            <div class="cl-view" data-view="client"></div>
+            <div class="cl-locks">
+              <span class="lock">Dimensions <b>after deposit</b></span>
+              <span class="lock">Cut list <b>after deposit</b></span>
+            </div>
+            <div class="cl-cta">Accept quote · pay deposit</div>
+          </div>
+          <p class="fineprint fineprint-dark">Illustration of the planned client link.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 · PRICE + SIGNUP -->
+    <section class="section join" id="join" aria-labelledby="join-title">
+      <div class="section-head">
+        <h2 id="join-title">Founding price. No payment&nbsp;today.</h2>
+        <p class="sub">Reserve it now. You pay nothing until it's built and you choose to.</p>
+      </div>
+      <div class="prices">
+        <article class="price" data-price="home">
+          <p class="kicker">For your home</p>
+          <h3>Maker Pack</h3>
+          <p class="amount"><span data-amount="pack"><span class="mono cur">$</span>79</span><span class="per">once, per piece</span></p>
+          <p class="price-note">Founding price for the first 100 projects. Then <span data-money="packLater">$129</span>.</p>
+          <ul class="ticks">
+            <li>Design and 3D are free</li>
+            <li>Pay only to export the pack</li>
+            <li>Yours to take to any carpenter</li>
+          </ul>
+          <p class="anchor">Shop design fees run <b data-usd="200-350">$200–350</b><sup><a href="#src-1">1</a></sup>. A kitchen designer's plans, <b data-usd="1500-7500">$1,500–7,500</b><sup><a href="#src-2">2</a></sup>.</p>
+          <button type="button" class="btn btn-block" data-reserve="home">Reserve my founding price</button>
+        </article>
+        <article class="price" data-price="maker">
+          <p class="kicker">For your shop</p>
+          <h3>Shop plan</h3>
+          <p class="amount"><span data-amount="shop"><span class="mono cur">$</span>39</span><span class="per">a month</span></p>
+          <p class="price-note">Founding price for the first 50 shops, locked while you stay. Then <span data-money="shopLater">$69</span>.</p>
+          <ul class="ticks">
+            <li>Unlimited packs, your logo</li>
+            <li>Client link: 3D now, drawings after deposit</li>
+            <li>Your price book, your quote</li>
+          </ul>
+          <p class="anchor">Cabinet CAD starts at <b><span data-usd="125">$125</span> a month</b><sup><a href="#src-3">3</a></sup>.</p>
+          <button type="button" class="btn btn-block" data-reserve="maker">Reserve my founding price</button>
+        </article>
+      </div>
+
+      <form class="signup signup-final" data-form="final" id="signup" novalidate>
+        <fieldset class="roles">
+          <legend>I'm…</legend>
+          <label class="chip"><input type="radio" name="role" value="home"><span>planning a piece</span></label>
+          <label class="chip"><input type="radio" name="role" value="maker"><span>building for clients</span></label>
+          <label class="chip"><input type="radio" name="role" value="other"><span>something else</span></label>
+        </fieldset>
+        <div class="signup-row">
+          <label class="sr-only" for="final-email">Email</label>
+          <input id="final-email" class="field" type="email" name="email" inputmode="email" autocomplete="email" placeholder="you@email.com" required>
+          <button class="btn" type="submit">Reserve my founding price</button>
+        </div>
+        <div class="hp" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+        <p class="micro">One email when it's ready, one when your price is locked. We keep your email, your answers and the link that brought you, nothing else. <a href="privacy.html">Privacy</a></p>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="after" id="after" hidden tabindex="-1">
+        <p class="after-title">You're in.</p>
+        <p>Two taps help us build the right thing first (optional):</p>
+        <div class="after-q" role="group" aria-label="What are you planning?">
+          <button type="button" class="chip-btn" data-piece="wardrobe">Wardrobe</button>
+          <button type="button" class="chip-btn" data-piece="kitchen">Kitchen</button>
+          <button type="button" class="chip-btn" data-piece="tv-wall">TV wall</button>
+          <button type="button" class="chip-btn" data-piece="other">Something else</button>
+        </div>
+        <p class="after-share">Know a carpenter? <button type="button" class="link-btn" id="share">Copy a link for them</button> <span class="mono" id="share-status" role="status"></span></p>
+      </div>
+    </section>
+
+    <!-- 9 · FAQ -->
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details>
+        <summary>Is this another AI room designer?</summary>
+        <p>No. Those make pictures. This makes a measured design: every cabinet, door, shelf and gap has a size, and the drawings, renders and cut list all come from those same numbers. Change one thing and only that thing changes.</p>
+      </details>
+      <details>
+        <summary>Can my carpenter really build from it?</summary>
+        <p>That's exactly what we're testing with working carpenters before launch. If they can't price it without redrawing it, we fix the pack before we sell it.</p>
+      </details>
+      <details>
+        <summary>What works today, and what's coming?</summary>
+        <p><b>Works today:</b> describing a piece in plain words, a measured plan and elevations, edits by sentence with a preview first, renders made from the drawing.</p>
+        <p><b>Coming:</b> different depths in one piece, gaps and floating units, corners, 3D, seeing it in your room at true size, the cut list, a price range and the Maker Pack PDF.</p>
+      </details>
+      <details>
+        <summary>Will you help me find a carpenter?</summary>
+        <p>Later, yes: only makers who choose to join. You'll pick your city when you send the pack. We use it for that one search and don't keep it.</p>
+      </details>
+      <details>
+        <summary>Why pay once instead of a subscription?</summary>
+        <p>You're building one piece, not running a business. Design and 3D are free; you pay once when the pack is ready to hand over. Shops that design every week get a monthly plan.</p>
+      </details>
+      <details>
+        <summary>Are the photos real?</summary>
+        <p>They're renders made from measured drawings, which is what the product makes. The kitchen at the top was re-measured on the render itself, so the plan over it is true to the picture.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-row">
+      <span class="brand brand-small"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6h14v7h10v13H4z" fill="currentColor"/><path d="M18 13h-5v6h5" fill="none" stroke="#F5F2EB" stroke-width="2"/></svg>arci</span>
+      <span class="fineprint">arci.com · <a href="privacy.html">Privacy</a> · <a href="mailto:hello@arci.com">hello@arci.com</a></span>
+    </div>
+    <ol class="sources">
+      <li id="src-1"><a href="https://www.woodweb.com/knowledge_base/Whether_to_Charge_a_Design_Fee.html" rel="noopener">WoodWeb, shop design fees</a> (forum posts, 2008–2014)</li>
+      <li id="src-2"><a href="https://www.angi.com/articles/how-much-should-kitchen-design-cost.htm" rel="noopener">Angi, kitchen design cost</a></li>
+      <li id="src-3"><a href="https://www.mozaiksoftware.com/products" rel="noopener">Mozaik pricing</a>, checked 2026-12-17</li>
+    </ol>
+  </footer>
+
+  <div class="sticky-cta" id="sticky-cta" hidden>
+    <a class="btn btn-block" href="#join" data-cta="sticky">Get early access</a>
+  </div>
+
+  <dialog class="sheet-dialog" id="sheet-dialog" aria-label="Sample sheet">
+    <form method="dialog"><button class="dialog-close" aria-label="Close">×</button></form>
+    <div class="sheet-dialog-body"></div>
+  </dialog>
+</body>
+</html>

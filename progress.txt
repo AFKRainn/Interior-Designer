@@ -32,6 +32,48 @@ Test it:     python -m pytest tests -q      # 200
             council pipeline. Test counts in that file are live: 229 pytest,
             97 vitest. Architecture is unchanged.
 
+2026-12-15  product.md added: why anyone would pay for this vs ChatGPT
+            image editing, every idea checked against a source or a line of
+            code; a 36-request scenario catalogue (3 work, 9 partial, 24 not
+            expressible); capabilities; who pays; validation; sources.
+            workplan.md added: the checklist as swarm-ready work packages
+            (contract first, then parallel WPs with disjoint file ownership,
+            gates G0-G3). Baseline measured: 229 pytest, 97 vitest, tsc
+            clean. Found: pytest writes 46 files into data/sessions (WP-00).
+            No code and no architecture changed. Items move into plan.txt
+            only once agreed.
+
+2026-12-18  Landing page and marketing, for pre-release signups. The app
+            itself stays private; nothing was published or deployed.
+            research/: competition, channels, page design (3 agents).
+            marketing-strategy.md: who first, positioning, price, name
+            (Tenon, working, not trademark-checked), channels, content
+            formats, six weeks from 2026-12-21, go/rework/stop thresholds,
+            decision on 2027-01-31.
+            landing/: static page (no framework, 17 KB JS gzip). Every
+            drawing is computed from designs.json by landing/draw.js
+            (elevation, 3D, plan, cut list, sheet nesting). The hero photo
+            was generated from the measured drawing with the project's
+            image client, then re-measured; the overlay is within 1-2 px.
+            Why each choice: landing/RATIONALE.md. How to run: README.md.
+            Images cost about $0.25. Forms run in preview mode until
+            CONFIG.formEndpoint is set. Some OpenRouter calls failed with a
+            self-signed certificate in the chain (a network intercept);
+            retries worked and TLS checks were left on.
+
+2026-12-19  Landing page: US first, renamed arci, ready for Railway.
+            Inches and USD by default; one in/cm toggle relabels every size
+            (landing/units.js). In inches the sample pack uses US stock:
+            3/4" ply, 4x8 boards, US scales. Currency is one CONFIG line.
+            Name: arci (Rane owns arci.com); trademark search still open.
+            landing/main.py (FastAPI) serves an allowlist of page files,
+            stores signups, price presses and page loads by source in
+            SQLite on a Railway volume, with /admin and a CSV export. No IPs,
+            no cookies, no third-party scripts; privacy.html added (CalOPPA).
+            Deploy steps in landing/README.md. Not deployed: Rane deploys.
+            The app quit mid-session and left landing/main.py as binary
+            garbage; it was rewritten and retested. Other files were intact.
+
 The three symptoms from the test notes, and where each one is closed:
   "image does not look like the map"  -> plan.txt 2. One spec, one solver.
                                         An image model never draws geometry.

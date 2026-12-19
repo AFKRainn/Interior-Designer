@@ -1,0 +1,606 @@
+{
+  "_comment": "One measured description per showcase piece, in cm, origin at floor level on the left end of the wall, y up. The page draws its elevations, sections and axonometrics from this file, and tools/make_images.py draws the line drawing the image model turns into a photo. Change a number here and both follow. 'd' is depth from the wall. Fronts: door | drawer | open | plinth | worktop | panel. 'frame' is the crop of the photo, in the same cm space (3:2). The kitchen was re-measured from its generated photo (edge detection, 2026-12-18) so the overlay is true to the pixel: the image model made the worktop 6 cm thick and moved two shelves, and the numbers below follow the photo. 'photoFrame' is the photo's crop in cm, from that measurement.",
+  "kitchen": {
+    "name": "Kitchen wall",
+    "wall": {
+      "w": 300,
+      "h": 250
+    },
+    "frame": {
+      "x0": -45,
+      "x1": 345,
+      "y0": -10,
+      "y1": 250
+    },
+    "parts": [
+      {
+        "id": "tall",
+        "label": "Tall unit",
+        "x": 0,
+        "y": 0,
+        "w": 60,
+        "h": 220,
+        "d": 60,
+        "fronts": [
+          {
+            "t": "plinth",
+            "x": 0,
+            "y": 0,
+            "w": 60,
+            "h": 10
+          },
+          {
+            "t": "door",
+            "x": 0,
+            "y": 10,
+            "w": 60,
+            "h": 150,
+            "handle": "right"
+          },
+          {
+            "t": "door",
+            "x": 0,
+            "y": 160,
+            "w": 60,
+            "h": 60,
+            "handle": "right"
+          }
+        ]
+      },
+      {
+        "id": "base",
+        "label": "Base run",
+        "x": 60,
+        "y": 0,
+        "w": 240,
+        "h": 88,
+        "d": 60,
+        "fronts": [
+          {
+            "t": "plinth",
+            "x": 60,
+            "y": 0,
+            "w": 240,
+            "h": 10
+          },
+          {
+            "t": "drawer",
+            "x": 60,
+            "y": 10,
+            "w": 60,
+            "h": 31
+          },
+          {
+            "t": "drawer",
+            "x": 60,
+            "y": 41,
+            "w": 60,
+            "h": 25
+          },
+          {
+            "t": "drawer",
+            "x": 60,
+            "y": 66,
+            "w": 60,
+            "h": 22
+          },
+          {
+            "t": "door",
+            "x": 120,
+            "y": 10,
+            "w": 40,
+            "h": 78,
+            "handle": "right"
+          },
+          {
+            "t": "door",
+            "x": 160,
+            "y": 10,
+            "w": 40,
+            "h": 78,
+            "handle": "left"
+          },
+          {
+            "t": "drawer",
+            "x": 200,
+            "y": 10,
+            "w": 60,
+            "h": 39
+          },
+          {
+            "t": "drawer",
+            "x": 200,
+            "y": 49,
+            "w": 60,
+            "h": 39
+          },
+          {
+            "t": "door",
+            "x": 260,
+            "y": 10,
+            "w": 40,
+            "h": 78,
+            "handle": "left"
+          }
+        ]
+      },
+      {
+        "id": "worktop",
+        "label": "Worktop",
+        "x": 60,
+        "y": 88,
+        "w": 240,
+        "h": 6,
+        "d": 62,
+        "fronts": [
+          {
+            "t": "worktop",
+            "x": 60,
+            "y": 88,
+            "w": 240,
+            "h": 6
+          }
+        ]
+      },
+      {
+        "id": "upper",
+        "label": "Wall units",
+        "x": 60,
+        "y": 148,
+        "w": 240,
+        "h": 72,
+        "d": 35,
+        "fronts": [
+          {
+            "t": "door",
+            "x": 60,
+            "y": 148,
+            "w": 60,
+            "h": 72,
+            "handle": "right",
+            "handleAt": "bottom"
+          },
+          {
+            "t": "open",
+            "x": 120,
+            "y": 148,
+            "w": 80,
+            "h": 72,
+            "shelves": [
+              170.5,
+              193.5
+            ]
+          },
+          {
+            "t": "door",
+            "x": 200,
+            "y": 148,
+            "w": 60,
+            "h": 72,
+            "handle": "left",
+            "handleAt": "bottom"
+          },
+          {
+            "t": "door",
+            "x": 260,
+            "y": 148,
+            "w": 40,
+            "h": 72,
+            "handle": "left",
+            "handleAt": "bottom"
+          }
+        ]
+      }
+    ],
+    "dims": {
+      "h": [
+        [
+          0,
+          60
+        ],
+        [
+          60,
+          120
+        ],
+        [
+          120,
+          200
+        ],
+        [
+          200,
+          260
+        ],
+        [
+          260,
+          300
+        ]
+      ],
+      "hTotal": [
+        0,
+        300
+      ],
+      "v": [
+        [
+          0,
+          10
+        ],
+        [
+          10,
+          94
+        ],
+        [
+          94,
+          148
+        ],
+        [
+          148,
+          220
+        ]
+      ],
+      "vTotal": [
+        0,
+        220
+      ],
+      "gap": [
+        94,
+        148
+      ]
+    },
+    "palette": "matte sage-green flat slab fronts, light oak open shelf box and light oak worktop, handmade white zellige tile on the wall between worktop and wall units, slim brushed-brass bar handles, recessed dark plinth",
+    "photoFrame": {
+      "x0": -45.17,
+      "x1": 346.3,
+      "y0": -11.5,
+      "y1": 250.55
+    }
+  },
+  "wardrobe": {
+    "name": "Wardrobe wall with a desk",
+    "wall": {
+      "w": 300,
+      "h": 250
+    },
+    "frame": {
+      "x0": -45,
+      "x1": 345,
+      "y0": -10,
+      "y1": 250
+    },
+    "parts": [
+      {
+        "id": "left",
+        "label": "Wardrobe",
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 240,
+        "d": 60,
+        "fronts": [
+          {
+            "t": "plinth",
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 8
+          },
+          {
+            "t": "door",
+            "x": 0,
+            "y": 8,
+            "w": 50,
+            "h": 232,
+            "handle": "right",
+            "handleAt": "middle"
+          },
+          {
+            "t": "door",
+            "x": 50,
+            "y": 8,
+            "w": 50,
+            "h": 232,
+            "handle": "left",
+            "handleAt": "middle"
+          }
+        ]
+      },
+      {
+        "id": "shelves",
+        "label": "Open shelves",
+        "x": 100,
+        "y": 150,
+        "w": 100,
+        "h": 90,
+        "d": 35,
+        "fronts": [
+          {
+            "t": "open",
+            "x": 100,
+            "y": 150,
+            "w": 100,
+            "h": 90,
+            "shelves": [
+              180,
+              210
+            ]
+          }
+        ]
+      },
+      {
+        "id": "desk",
+        "label": "Desk top",
+        "x": 100,
+        "y": 72,
+        "w": 100,
+        "h": 3,
+        "d": 60,
+        "fronts": [
+          {
+            "t": "worktop",
+            "x": 100,
+            "y": 72,
+            "w": 100,
+            "h": 3
+          }
+        ]
+      },
+      {
+        "id": "right",
+        "label": "Wardrobe",
+        "x": 200,
+        "y": 0,
+        "w": 100,
+        "h": 240,
+        "d": 60,
+        "fronts": [
+          {
+            "t": "plinth",
+            "x": 200,
+            "y": 0,
+            "w": 100,
+            "h": 8
+          },
+          {
+            "t": "door",
+            "x": 200,
+            "y": 8,
+            "w": 50,
+            "h": 232,
+            "handle": "right",
+            "handleAt": "middle"
+          },
+          {
+            "t": "door",
+            "x": 250,
+            "y": 8,
+            "w": 50,
+            "h": 232,
+            "handle": "left",
+            "handleAt": "middle"
+          }
+        ]
+      }
+    ],
+    "dims": {
+      "h": [
+        [
+          0,
+          100
+        ],
+        [
+          100,
+          200
+        ],
+        [
+          200,
+          300
+        ]
+      ],
+      "hTotal": [
+        0,
+        300
+      ],
+      "v": [
+        [
+          0,
+          75
+        ],
+        [
+          75,
+          150
+        ],
+        [
+          150,
+          240
+        ]
+      ],
+      "vTotal": [
+        0,
+        240
+      ],
+      "gap": [
+        75,
+        150
+      ]
+    },
+    "palette": "natural light oak veneer flat slab doors with fine vertical grain, slim matte-black bar handles, the open shelf box and the floating desk top in the same oak, warm white wall, linen bedding just visible at the edge"
+  },
+  "media": {
+    "name": "Media wall",
+    "wall": {
+      "w": 340,
+      "h": 250
+    },
+    "frame": {
+      "x0": -25,
+      "x1": 365,
+      "y0": -10,
+      "y1": 250
+    },
+    "parts": [
+      {
+        "id": "left",
+        "label": "Shelves",
+        "x": 0,
+        "y": 0,
+        "w": 50,
+        "h": 230,
+        "d": 35,
+        "fronts": [
+          {
+            "t": "open",
+            "x": 0,
+            "y": 0,
+            "w": 50,
+            "h": 230,
+            "shelves": [
+              40,
+              78,
+              116,
+              154,
+              192
+            ]
+          }
+        ]
+      },
+      {
+        "id": "low",
+        "label": "Floating unit",
+        "x": 50,
+        "y": 28,
+        "w": 240,
+        "h": 42,
+        "d": 45,
+        "fronts": [
+          {
+            "t": "drawer",
+            "x": 50,
+            "y": 28,
+            "w": 80,
+            "h": 42
+          },
+          {
+            "t": "drawer",
+            "x": 130,
+            "y": 28,
+            "w": 80,
+            "h": 42
+          },
+          {
+            "t": "drawer",
+            "x": 210,
+            "y": 28,
+            "w": 80,
+            "h": 42
+          }
+        ]
+      },
+      {
+        "id": "bridge",
+        "label": "Bridge unit",
+        "x": 50,
+        "y": 196,
+        "w": 240,
+        "h": 34,
+        "d": 35,
+        "fronts": [
+          {
+            "t": "door",
+            "x": 50,
+            "y": 196,
+            "w": 80,
+            "h": 34,
+            "handle": "none"
+          },
+          {
+            "t": "door",
+            "x": 130,
+            "y": 196,
+            "w": 80,
+            "h": 34,
+            "handle": "none"
+          },
+          {
+            "t": "door",
+            "x": 210,
+            "y": 196,
+            "w": 80,
+            "h": 34,
+            "handle": "none"
+          }
+        ]
+      },
+      {
+        "id": "right",
+        "label": "Shelves",
+        "x": 290,
+        "y": 0,
+        "w": 50,
+        "h": 230,
+        "d": 35,
+        "fronts": [
+          {
+            "t": "open",
+            "x": 290,
+            "y": 0,
+            "w": 50,
+            "h": 230,
+            "shelves": [
+              40,
+              78,
+              116,
+              154,
+              192
+            ]
+          }
+        ]
+      }
+    ],
+    "dims": {
+      "h": [
+        [
+          0,
+          50
+        ],
+        [
+          50,
+          290
+        ],
+        [
+          290,
+          340
+        ]
+      ],
+      "hTotal": [
+        0,
+        340
+      ],
+      "v": [
+        [
+          0,
+          28
+        ],
+        [
+          28,
+          70
+        ],
+        [
+          70,
+          196
+        ],
+        [
+          196,
+          230
+        ]
+      ],
+      "vTotal": [
+        0,
+        230
+      ],
+      "gap": [
+        0,
+        28
+      ]
+    },
+    "palette": "dark walnut veneer throughout, handleless push-open fronts with fine shadow gaps, warm white wall, a large flat TV mounted on the wall in the empty space between the floating unit and the bridge unit, a few books and ceramics on the open shelves, a low linen sofa edge just visible in the foreground corner"
+  }
+}
