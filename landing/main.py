@@ -8,8 +8,10 @@ Environment (all optional):
   RAILWAY_VOLUME_MOUNT_PATH  set by Railway when a volume is attached. Signups live there.
   DATA_DIR                   use this folder instead (default: ./data next to this file).
   ADMIN_PASSWORD             turns on /admin (HTTP Basic, any user name). Unset: /admin is off.
-  CANONICAL_HOST             e.g. arci.com. Any other host (www, *.up.railway.app) redirects there.
-                             Set it only once the domain works.
+  CANONICAL_HOST             your domain, e.g. example.com. Any other host (www, *.up.railway.app)
+                             redirects there, and links in the page use it. Set it once the domain works.
+  CONTACT_EMAIL              the address in the footer and privacy page. Unset: the page shows none
+                             and /admin warns. Use an inbox you read.
 
 What is stored: the signup form's fields, priced-button presses, and page loads
 per day by source. No IP addresses, no user agents, no cookies.
@@ -50,6 +52,7 @@ DATA = Path(os.environ.get("RAILWAY_VOLUME_MOUNT_PATH") or os.environ.get("DATA_
 DATA.mkdir(parents=True, exist_ok=True)
 ON_VOLUME = bool(os.environ.get("RAILWAY_VOLUME_MOUNT_PATH"))
 CANONICAL = os.environ.get("CANONICAL_HOST", "").strip().lower()
+CONTACT = os.environ.get("CONTACT_EMAIL", "").strip()
 
 # ------------------------------------------------------------------ storage
 
@@ -274,7 +277,9 @@ def admin(request: Request):
     pieces = _q("SELECT piece, COUNT(*) FROM signups WHERE piece<>'' GROUP BY 1 ORDER BY 2 DESC")
     warn = ""
     if ON_RAILWAY and not ON_VOLUME:
-        warn = '<p class="warn">No volume attached: signups are lost at the next deploy. Add a volume to this service (any mount path).</p>'
+        warn += '<p class="warn">No volume attached: signups are lost at the next deploy. Add a volume to this service (any mount path).</p>'
+    if not CONTACT:
+        warn += '<p class="warn">CONTACT_EMAIL is not set: the page and privacy policy show no contact address.</p>'
     html = f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>arci · signups</title>
 <style>body{{font:15px/1.5 system-ui,sans-serif;max-width:980px;margin:32px auto;padding:0 20px;color:#16181B;background:#F5F2EB}}
@@ -316,6 +321,20 @@ def admin_csv(request: Request):
 
 # ------------------------------------------------------------------- files
 
+PAGES = {"": "index.html", "index.html": "index.html", "privacy.html": "privacy.html"}
+
+
+def _fill(html: str, request_host: str) -> str:
+    """The pages carry {{SITE}} and contact tokens, so the domain and inbox are
+    Railway variables, not edits: nothing points at a domain we don't own."""
+    site = f"https://{CANONICAL or request_host}"
+    mail = escape(CONTACT, quote=True)
+    link = f' · <a href="mailto:{mail}">{mail}</a>' if CONTACT else ""
+    sentence = f'write to <a href="mailto:{mail}">{mail}</a>' if CONTACT else "reply to any email we send you"
+    return (html.replace("{{SITE}}", site).replace("{{CONTACT_LINK}}", link)
+            .replace("{{CONTACT_SENTENCE}}", sentence))
+
+
 class Site(StaticFiles):
     """Serves the allowlist above and assets/, nothing else."""
 
@@ -323,6 +342,10 @@ class Site(StaticFiles):
         p = path.replace("\\", "/").lstrip("./") if path not in (".", "") else ""
         if p and p not in PUBLIC and not (p.startswith("assets/") and ".." not in p):
             return PlainTextResponse("Not found", 404)
+        if p in PAGES:
+            host = next((v.decode() for k, v in scope.get("headers", []) if k == b"host"), "localhost").split(",")[0]
+            html = (ROOT / PAGES[p]).read_text(encoding="utf-8")
+            return HTMLResponse(_fill(html, host))
         return await super().get_response(path, scope)
 
 

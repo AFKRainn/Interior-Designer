@@ -27,24 +27,26 @@ Inches also switch the sample cut list to US stock: ¾″ plywood, 4 × 8 ft boa
 
 What's already set up: Railway's builder sees `fastapi` and `uvicorn` in `requirements.txt` and starts `uvicorn main:app` on Railway's port by itself ([Railpack, Python](https://railpack.com/languages/python)). There is no `railway.json`, because Railway's docs mark config-as-code as deprecated.
 
-1. **Commit and push** the repo with `landing/` in it. Keep the GitHub repo private: it holds the app.
+1. **Commit and push** the repo with `landing/` in it. Keep the GitHub repo private: it holds the app. (Or skip GitHub: `railway up` from inside `landing/` uploads just this folder.)
 2. In Railway: **New project → Deploy from GitHub repo**, pick this repo.
 3. Service **Settings → Root Directory: `landing`**. Railway then pulls only that folder ([Railway, monorepos](https://docs.railway.com/guides/monorepo)), so the app is never built or served.
 4. **Add a volume** to the service (any mount path, e.g. `/data`). Railway sets `RAILWAY_VOLUME_MOUNT_PATH` and the server stores signups there ([Railway, volumes](https://docs.railway.com/guides/volumes)). **Without a volume, every signup is lost at the next deploy.** `/admin` warns you if it's missing.
 5. **Variables:** set `ADMIN_PASSWORD` to a long password you choose. It turns on `/admin`.
 6. Deploy, then open the `*.up.railway.app` address and check: the page loads, the in/cm toggle works, a test signup shows up in `/admin`.
-7. **Domain:** service **Settings → Networking → Custom Domain**, add `arci.com` and `www.arci.com`. Railway gives you a CNAME target and a TXT record for verification. For the root `arci.com`, your DNS host must support CNAME flattening or ALIAS records. Cloudflare and Namecheap do; if yours doesn't, move DNS to Cloudflare ([Railway, domains](https://docs.railway.com/networking/domains/working-with-domains)).
-8. Once `https://arci.com` works, set `CANONICAL_HOST=arci.com`. `www` and the Railway address then redirect to it, so all links and counts land on one address.
-9. Make `hello@arci.com` receive mail (forwarding is fine). The footer and privacy page use it.
+7. **Domain:** service **Settings → Networking → Custom Domain**, add your domain and its `www`. Railway gives you a CNAME target and a TXT record for verification. For the bare domain, your DNS host must support CNAME flattening or ALIAS records. Cloudflare and Namecheap do; if yours doesn't, move DNS to Cloudflare ([Railway, domains](https://docs.railway.com/networking/domains/working-with-domains)).
+8. Once `https://<your domain>` works, set `CANONICAL_HOST` to it (no `https://`). `www` and the Railway address then redirect to it, so all links and counts land on one address.
+9. Make an inbox on your domain receive mail (forwarding is fine) and set `CONTACT_EMAIL` to it. The footer and privacy page show it; until it's set they show no address and `/admin` warns.
+
+The page has no domain written into it. The canonical link, share-card address and contact address come from `CANONICAL_HOST` and `CONTACT_EMAIL`, so changing domain is two variables, not an edit.
 
 ## Reading the numbers
 
-`https://arci.com/admin` (any user name, your `ADMIN_PASSWORD`) shows:
+`https://<your domain>/admin` (any user name, your `ADMIN_PASSWORD`) shows:
 - page loads, signups, priced-button presses and founding-price reservations;
 - each of those by source and by day;
 - a CSV download of every signup.
 
-Sources come from `utm_source` and `?ref=` in the link, else the referring site. So tag every link you post, e.g. `https://arci.com/?utm_source=pinterest&utm_campaign=closet-pin-1`.
+Sources come from `utm_source` and `?ref=` in the link, else the referring site. So tag every link you post, e.g. `https://<your domain>/?utm_source=pinterest&utm_campaign=closet-pin-1`.
 
 What the server stores is listed in `privacy.html`. It keeps no IP addresses, no user agents and no cookies. Page loads include reloads; known bots are filtered.
 
